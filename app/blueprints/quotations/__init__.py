@@ -1,0 +1,1 @@
+"""quotations blueprint package."""
