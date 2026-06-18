@@ -92,7 +92,7 @@ def update_quotation(quotation_id: str):
       200:
         description: Quotation updated
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
 
     for override in data.get("item_overrides", []):
         _admin_service.update_quotation_item(
@@ -235,7 +235,7 @@ def update_user(user_id: str):
       200:
         description: User updated
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     if data.get("email_verified") is True:
         _admin_service.verify_user_email(g.current_user_id, user_id)
     if data.get("is_active") is False:
@@ -289,7 +289,7 @@ def create_material():
       201:
         description: Material created
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     material = _admin_service.create_material(
         admin_id=g.current_user_id,
         category_id=data.get("category_id", ""),
@@ -315,7 +315,7 @@ def update_material(material_id: str):
       200:
         description: Material updated
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     update_fields = {k: v for k, v in data.items() if k in ("name", "description", "unit", "attributes", "is_active", "code", "category_id")}
     material = _admin_service.update_material(
         admin_id=g.current_user_id, material_id=material_id, **update_fields
@@ -365,7 +365,7 @@ def create_pricing_rule():
       201:
         description: Pricing rule created
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     from datetime import datetime
     effective_from = datetime.strptime(data.get("effective_from", ""), "%Y-%m-%d").date()
     effective_until = None
@@ -398,7 +398,7 @@ def update_pricing_rule(rule_id: str):
       200:
         description: Pricing rule updated
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     update_fields = {}
     if "unit_price" in data:
         update_fields["unit_price"] = Decimal(str(data["unit_price"]))
@@ -442,7 +442,7 @@ def create_category():
       201:
         description: Category created
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     category = _admin_service.create_category(
         admin_id=g.current_user_id,
         name=data.get("name", ""),
@@ -466,7 +466,7 @@ def update_category(category_id: str):
       200:
         description: Category updated
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     update_fields = {k: v for k, v in data.items() if k in ("name", "description", "sort_order", "is_active", "parent_id")}
     category = _admin_service.update_category(admin_id=g.current_user_id, category_id=category_id, **update_fields)
     return success_response(category.to_dict())
@@ -540,7 +540,7 @@ def flag_ai_output(output_id: str):
       200:
         description: AI output flagged/unflagged
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     ai_output = _admin_service.flag_ai_output(
         admin_id=g.current_user_id,
         output_id=output_id,

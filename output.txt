@@ -1,0 +1,666 @@
+(venv) PS C:\Users\MASTER\OneDrive\Desktop\DOMIQ\Domiq> python e2e_test.py
+
+============================================================
+[STEP] 6.1 Register
+------------------------------------------------------------
+--> REQUEST: POST http://localhost:5000/api/v1/auth/register
+[PAYLOAD]:
+{
+  "email": "jane_1781780686@example.com",
+  "password": "SecurePass1",
+  "full_name": "Jane Tan",
+  "privacy_policy_accepted": true
+}
+
+<-- RESPONSE (Status: 201):
+{
+  "data": {
+    "created_at": "2026-06-18T11:04:49.497026",
+    "email": "jane_1781780686@example.com",
+    "email_verified": false,
+    "full_name": "Jane Tan",
+    "id": "99d7e67b-4278-4d4c-92a9-3e12bbc68d7e",
+    "is_active": true,
+    "last_login_at": null,
+    "message": "Registration successful. Please check your email to verify your account.",
+    "phone": null,
+    "role": "user",
+    "updated_at": "2026-06-18T11:04:49.497033"
+  },
+  "meta": {
+    "request_id": "549c6d8f-3daf-4f7e-80c1-514e14089baa",
+    "timestamp": "2026-06-18T11:04:51.626433+00:00"
+  }
+}
+============================================================
+
+============================================================
+[STEP] 6.2 Verify email
+------------------------------------------------------------
+--> EXECUTING: scripts/verify_email.py 99d7e67b-4278-4d4c-92a9-3e12bbc68d7e
+
+<-- COMMAND OUTPUT:
+setup plugin alembic.autogenerate.schemas
+setup plugin alembic.autogenerate.tables
+setup plugin alembic.autogenerate.types
+setup plugin alembic.autogenerate.constraints
+setup plugin alembic.autogenerate.defaults
+setup plugin alembic.autogenerate.comments
+Email verified for user: 99d7e67b-4278-4d4c-92a9-3e12bbc68d7e
+============================================================
+
+============================================================
+[STEP] 6.3 Log in
+------------------------------------------------------------
+--> REQUEST: POST http://localhost:5000/api/v1/auth/login
+[PAYLOAD]:
+{
+  "email": "jane_1781780686@example.com",
+  "password": "SecurePass1"
+}
+
+<-- RESPONSE (Status: 200):
+{
+  "data": {
+    "access_token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5OWQ3ZTY3Yi00Mjc4LTRkNGMtOTJhOS0zZTEyYmJjNjhkN2UiLCJyb2xlIjoidXNlciIsImp0aSI6ImJhZWE4ZWUyLWVmZWUtNDM5Ny05YjI0LTc3NGJiYjk2NDAyMiIsImlhdCI6MTc4MTc4MDcwMSwiZXhwIjoxNzgxNzgxNjAxfQ.cAgsOLncEGDqnM-z_F7WEwix99ZkG7EJloH3Da4AjRvjzKGx-LPyAVUzTv2uq06Be6e4qKz9fySUHgAuwbKkjyaiPfVXsXZyVAGrAex91Rrg_VGtjVbsH23FKhDNzP_TUytZd11DBnmFQFSXCggcf5MUroCqmiFYLQ6-mwWKCxMkImOSakm590WxVmHl3QSz_7OCfhlc929jezknOOhJjq9PtO1Fl5pcdqpDXB-5SJH1Bm73b15MqMUVZpVPfL2Q1092xlJUbWEHVGB43vtd4BOnlSvNMSlIOXZWr-RP5w4SF9tCjQSW6iglgASexyFzaBl_g_Z-EG-LWeN_txpAfQ",
+    "expires_in": 900,
+    "token_type": "Bearer",
+    "user": {
+      "created_at": "2026-06-18T11:04:49.497026",
+      "email": "jane_1781780686@example.com",
+      "email_verified": true,
+      "full_name": "Jane Tan",
+      "id": "99d7e67b-4278-4d4c-92a9-3e12bbc68d7e",
+      "is_active": true,
+      "last_login_at": "2026-06-18T11:05:01.477447",
+      "phone": null,
+      "role": "user",
+      "updated_at": "2026-06-18T11:05:01.478226"
+    }
+  },
+  "meta": {
+    "request_id": "a96f3f7d-78c5-410b-a6c1-458abaf957dd",
+    "timestamp": "2026-06-18T11:05:01.487547+00:00"
+  }
+}
+============================================================
+
+============================================================
+[STEP] 6.4 Create project
+------------------------------------------------------------
+--> REQUEST: POST http://localhost:5000/api/v1/projects/
+[PAYLOAD]:
+{
+  "name": "Sengkang 4-Room Reno",
+  "property_type": "hdb",
+  "estimated_start": "2026-09-01"
+}
+
+<-- RESPONSE (Status: 201):
+{
+  "data": {
+    "created_at": "2026-06-18T11:05:03.545402",
+    "estimated_start": "2026-09-01",
+    "id": "1de3de70-56f6-4c48-93c7-b704cc8b6304",
+    "name": "Sengkang 4-Room Reno",
+    "notes": null,
+    "property_type": "hdb",
+    "room_count": 0,
+    "rooms": [],
+    "status": "draft",
+    "updated_at": "2026-06-18T11:05:03.545413",
+    "user_id": "99d7e67b-4278-4d4c-92a9-3e12bbc68d7e"
+  },
+  "meta": {
+    "request_id": "0406f975-365a-406d-b12e-ecaa51bb1498",
+    "timestamp": "2026-06-18T11:05:03.570492+00:00"
+  }
+}
+============================================================
+
+============================================================
+[STEP] 6.5 Add room
+------------------------------------------------------------
+--> REQUEST: POST http://localhost:5000/api/v1/projects/1de3de70-56f6-4c48-93c7-b704cc8b6304/rooms
+[PAYLOAD]:
+{
+  "room_type": "kitchen",
+  "name": "Open Kitchen",
+  "size_sqm": 12
+}
+
+<-- RESPONSE (Status: 201):
+{
+  "data": {
+    "created_at": "2026-06-18T11:05:05.630505",
+    "id": "e66580e3-cf23-401f-b511-387502de0a82",
+    "name": "Open Kitchen",
+    "project_id": "1de3de70-56f6-4c48-93c7-b704cc8b6304",
+    "room_type": "kitchen",
+    "size_sqm": "12.00",
+    "status": "draft",
+    "styles": [],
+    "updated_at": "2026-06-18T11:05:05.630515"
+  },
+  "meta": {
+    "request_id": "79057f9b-3acd-44ff-b886-b2c5e05e98ae",
+    "timestamp": "2026-06-18T11:05:05.644430+00:00"
+  }
+}
+============================================================
+
+============================================================
+[STEP] Set styles
+------------------------------------------------------------
+--> REQUEST: POST http://localhost:5000/api/v1/rooms/e66580e3-cf23-401f-b511-387502de0a82/styles
+[PAYLOAD]:
+{
+  "styles": [
+    "modern",
+    "minimalist"
+  ]
+}
+
+<-- RESPONSE (Status: 200):
+{
+  "data": {
+    "created_at": "2026-06-18T11:05:05.630505",
+    "id": "e66580e3-cf23-401f-b511-387502de0a82",
+    "name": "Open Kitchen",
+    "project_id": "1de3de70-56f6-4c48-93c7-b704cc8b6304",
+    "room_type": "kitchen",
+    "size_sqm": "12.00",
+    "status": "configured",
+    "styles": [
+      "modern",
+      "minimalist"
+    ],
+    "updated_at": "2026-06-18T11:05:07.710446"
+  },
+  "meta": {
+    "request_id": "5e5c766f-805e-4168-843b-2d989c311a38",
+    "timestamp": "2026-06-18T11:05:07.727516+00:00"
+  }
+}
+============================================================
+
+============================================================
+[STEP] 6.6 AI Generate
+------------------------------------------------------------
+--> REQUEST: POST http://localhost:5000/api/v1/rooms/e66580e3-cf23-401f-b511-387502de0a82/ai/generate
+
+<-- RESPONSE (Status: 202):
+{
+  "data": {
+    "ai_output_id": "3676dca0-1d4a-4c5c-924d-514e7dabc031",
+    "cached": false,
+    "message": "AI image generation has been queued. Poll the status endpoint for updates.",
+    "status": "pending",
+    "task_id": "cc5e6d43-1dc9-4613-b061-9084b659e5cc"
+  },
+  "meta": {
+    "request_id": "841eecd0-be28-4a9f-a534-c21b7658d6a1",
+    "timestamp": "2026-06-18T11:05:11.898786+00:00"
+  }
+}
+============================================================
+
+============================================================
+[STEP] Polling for AI Image Completion
+------------------------------------------------------------
+Polling attempt 1...
+
+[SUCCESS] AI GENERATION COMPLETED!
+Image URL: http://localhost:5000/api/v1/dev/storage/files/oD5pjVZnM1qYMlf25_OHB-tltjGnWT3lEfoSKiskwgk
+============================================================
+
+============================================================
+[STEP] 6.7 List Packages
+------------------------------------------------------------
+--> REQUEST: GET http://localhost:5000/api/v1/packages
+
+<-- RESPONSE (Status: 200):
+{
+  "data": {
+    "count": 3,
+    "packages": [
+      {
+        "description": "Perfect for first-time homeowners seeking quality renovation within a practical budget. Covers all essential renovation works with carefully selected standard-grade materials and finishes.",
+        "id": "755f780f-7d31-4fa6-af09-c73bb0bb7db3",
+        "is_active": true,
+        "name": "Essential",
+        "slug": "essential",
+        "sort_order": 1
+      },
+      {
+        "description": "Our most popular package for homeowners who want a balance of premium quality and value. Features upgraded materials, enhanced finishes, and signature design details that elevate your living space.",
+        "id": "4a1a3e1f-e021-4670-a5dc-3caf874ec611",
+        "is_active": true,
+        "name": "Signature",
+        "slug": "signature",
+        "sort_order": 2
+      },
+      {
+        "description": "The ultimate renovation experience for discerning homeowners. Luxury materials, bespoke carpentry, premium fixtures, and meticulous craftsmanship that transforms your home into an exceptional living environment.",
+        "id": "fc9a5f5b-c976-41d8-a106-8a19aef1ad6d",
+        "is_active": true,
+        "name": "Prestige",
+        "slug": "prestige",
+        "sort_order": 3
+      }
+    ]
+  },
+  "meta": {
+    "request_id": "2363addf-2078-4f2e-bfd9-23ac20af2914",
+    "timestamp": "2026-06-18T11:05:15.996720+00:00"
+  }
+}
+============================================================
+   [Selected Tier ID]: 755f780f-7d31-4fa6-af09-c73bb0bb7db3
+
+============================================================
+[STEP] 6.8 Generate Quotation
+------------------------------------------------------------
+--> REQUEST: POST http://localhost:5000/api/v1/quotations/
+[PAYLOAD]:
+{
+  "project_id": "1de3de70-56f6-4c48-93c7-b704cc8b6304",
+  "package_tier_id": "755f780f-7d31-4fa6-af09-c73bb0bb7db3"
+}
+
+<-- RESPONSE (Status: 201):
+{
+  "data": {
+    "addons_total": "350.00",
+    "created_at": "2026-06-18T11:05:18.078248",
+    "currency": "SGD",
+    "discount_amount": "0.00",
+    "finalised_at": null,
+    "grand_total": "7850.00",
+    "has_pdf": false,
+    "id": "35f79259-16e8-4184-9122-5b2d222cce3b",
+    "installation_total": "800.00",
+    "items": [
+      {
+        "description": "Base Package \u2014 Open Kitchen (Kitchen)",
+        "id": "d4db5365-3905-4145-a90d-9e692ce5935a",
+        "item_type": "base",
+        "line_total": "4500.00",
+        "material_id": null,
+        "material_name": null,
+        "quantity": "1.000",
+        "quotation_id": "35f79259-16e8-4184-9122-5b2d222cce3b",
+        "room_id": "e66580e3-cf23-401f-b511-387502de0a82",
+        "room_name": "Open Kitchen",
+        "room_type": "kitchen",
+        "sort_order": 0,
+        "unit": "lot",
+        "unit_price": "4500.00"
+      },
+      {
+        "description": "Labour \u2014 Open Kitchen",
+        "id": "9f8ac109-4f19-4a32-9bad-7ba14cf2e6cc",
+        "item_type": "labour",
+        "line_total": "2200.00",
+        "material_id": null,
+        "material_name": null,
+        "quantity": "1.000",
+        "quotation_id": "35f79259-16e8-4184-9122-5b2d222cce3b",
+        "room_id": "e66580e3-cf23-401f-b511-387502de0a82",
+        "room_name": "Open Kitchen",
+        "room_type": "kitchen",
+        "sort_order": 20,
+        "unit": "lot",
+        "unit_price": "2200.00"
+      },
+      {
+        "description": "Installation \u2014 Open Kitchen",
+        "id": "814626a4-03a2-41a6-9a7b-00e0b93e9373",
+        "item_type": "installation",
+        "line_total": "800.00",
+        "material_id": null,
+        "material_name": null,
+        "quantity": "1.000",
+        "quotation_id": "35f79259-16e8-4184-9122-5b2d222cce3b",
+        "room_id": "e66580e3-cf23-401f-b511-387502de0a82",
+        "room_name": "Open Kitchen",
+        "room_type": "kitchen",
+        "sort_order": 30,
+        "unit": "lot",
+        "unit_price": "800.00"
+      },
+      {
+        "description": "Add-on Services \u2014 Open Kitchen",
+        "id": "a2127804-dc71-4c49-976e-19bd5490dcbb",
+        "item_type": "addon",
+        "line_total": "350.00",
+        "material_id": null,
+        "material_name": null,
+        "quantity": "1.000",
+        "quotation_id": "35f79259-16e8-4184-9122-5b2d222cce3b",
+        "room_id": "e66580e3-cf23-401f-b511-387502de0a82",
+        "room_name": "Open Kitchen",
+        "room_type": "kitchen",
+        "sort_order": 40,
+        "unit": "lot",
+        "unit_price": "350.00"
+      }
+    ],
+    "labour_total": "2200.00",
+    "package_tier_id": "755f780f-7d31-4fa6-af09-c73bb0bb7db3",
+    "package_tier_name": "Essential",
+    "project_id": "1de3de70-56f6-4c48-93c7-b704cc8b6304",
+    "project_name": "Sengkang 4-Room Reno",
+    "status": "pending_review",
+    "subtotal": "4500.00",
+    "updated_at": "2026-06-18T11:05:18.078258"
+  },
+  "meta": {
+    "request_id": "2dfe1d1a-6056-47e9-8e33-e29684edab6c",
+    "timestamp": "2026-06-18T11:05:20.267831+00:00"
+  }
+}
+============================================================
+
+============================================================
+[STEP] 6.9.1 Admin Login
+------------------------------------------------------------
+--> REQUEST: POST http://localhost:5000/api/v1/auth/login
+[PAYLOAD]:
+{
+  "email": "admin@domiq.sg",
+  "password": "ChangeMe@2026!SuperAdmin"
+}
+
+<-- RESPONSE (Status: 200):
+{
+  "data": {
+    "access_token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1YjNiNDNjMi1hMmY1LTQ4YzYtODY4Ni1hNTk4OTA0ODg5YTciLCJyb2xlIjoiYWRtaW4iLCJqdGkiOiI1MTM2YmU3Ny1lNTBiLTRjZjMtYjFlZC03OTFiYTk1MmRmNjUiLCJpYXQiOjE3ODE3ODA3MjIsImV4cCI6MTc4MTc4MTYyMn0.dXKSTdAWqUHTWgv6MT_cDEhlSqmUpn-mmoIqkZh71JssUjDqSdvRcXQlADdbWRziKGkXq-AMfjjQhji_MQ-_Ew_fG1qrh0_PIW35hKndT7hvTy1PoT3DRPw618Ggwn9eO9Ysxw6XDyxa9Sy3IxaT3VrOz5W1N1pHQSYw8w3ZwnFYU000jwd9lN4t47A6ZQlWHLkPiO4vbwr-rCSW7eIB1WjLNnDvBWR9dgG-46Ai1tQkNwwNVfglvkatK8dCskm1GhiMc4k_Z6xkZfd-D2wyjhZIJ14smLNfnmQr0xDjBRw2va76BMF8px_o1r_9fVXgZbd81ZIIdikLOLBt-t83sw",
+    "expires_in": 900,
+    "token_type": "Bearer",
+    "user": {
+      "created_at": "2026-06-18T08:13:13.208600",
+      "email": "admin@domiq.sg",
+      "email_verified": true,
+      "full_name": "Platform Administrator",
+      "id": "5b3b43c2-a2f5-48c6-8686-a598904889a7",
+      "is_active": true,
+      "last_login_at": "2026-06-18T11:05:23.049303",
+      "phone": null,
+      "role": "admin",
+      "updated_at": "2026-06-18T11:05:23.050008"
+    }
+  },
+  "meta": {
+    "request_id": "ae13b35b-94a3-48d8-ba94-8d7c27a43424",
+    "timestamp": "2026-06-18T11:05:23.074249+00:00"
+  }
+}
+============================================================
+
+============================================================
+[STEP] 6.9.2 Admin View Quotation
+------------------------------------------------------------
+--> REQUEST: GET http://localhost:5000/api/v1/admin/quotations/35f79259-16e8-4184-9122-5b2d222cce3b
+
+<-- RESPONSE (Status: 200):
+{
+  "data": {
+    "addons_total": "350.00",
+    "admin_notes": null,
+    "created_at": "2026-06-18T11:05:18.078248",
+    "currency": "SGD",
+    "discount_amount": "0.00",
+    "discount_reason": null,
+    "finalised_at": null,
+    "grand_total": "7850.00",
+    "has_pdf": false,
+    "id": "35f79259-16e8-4184-9122-5b2d222cce3b",
+    "installation_total": "800.00",
+    "items": [
+      {
+        "admin_override_price": null,
+        "admin_override_reason": null,
+        "description": "Base Package \u2014 Open Kitchen (Kitchen)",
+        "has_admin_override": false,
+        "id": "d4db5365-3905-4145-a90d-9e692ce5935a",
+        "item_type": "base",
+        "line_total": "4500.00",
+        "material_id": null,
+        "material_name": null,
+        "original_unit_price": "4500.00",
+        "quantity": "1.000",
+        "quotation_id": "35f79259-16e8-4184-9122-5b2d222cce3b",
+        "room_id": "e66580e3-cf23-401f-b511-387502de0a82",
+        "room_name": "Open Kitchen",
+        "room_type": "kitchen",
+        "sort_order": 0,
+        "unit": "lot",
+        "unit_price": "4500.00"
+      },
+      {
+        "admin_override_price": null,
+        "admin_override_reason": null,
+        "description": "Labour \u2014 Open Kitchen",
+        "has_admin_override": false,
+        "id": "9f8ac109-4f19-4a32-9bad-7ba14cf2e6cc",
+        "item_type": "labour",
+        "line_total": "2200.00",
+        "material_id": null,
+        "material_name": null,
+        "original_unit_price": "2200.00",
+        "quantity": "1.000",
+        "quotation_id": "35f79259-16e8-4184-9122-5b2d222cce3b",
+        "room_id": "e66580e3-cf23-401f-b511-387502de0a82",
+        "room_name": "Open Kitchen",
+        "room_type": "kitchen",
+        "sort_order": 20,
+        "unit": "lot",
+        "unit_price": "2200.00"
+      },
+      {
+        "admin_override_price": null,
+        "admin_override_reason": null,
+        "description": "Installation \u2014 Open Kitchen",
+        "has_admin_override": false,
+        "id": "814626a4-03a2-41a6-9a7b-00e0b93e9373",
+        "item_type": "installation",
+        "line_total": "800.00",
+        "material_id": null,
+        "material_name": null,
+        "original_unit_price": "800.00",
+        "quantity": "1.000",
+        "quotation_id": "35f79259-16e8-4184-9122-5b2d222cce3b",
+        "room_id": "e66580e3-cf23-401f-b511-387502de0a82",
+        "room_name": "Open Kitchen",
+        "room_type": "kitchen",
+        "sort_order": 30,
+        "unit": "lot",
+        "unit_price": "800.00"
+      },
+      {
+        "admin_override_price": null,
+        "admin_override_reason": null,
+        "description": "Add-on Services \u2014 Open Kitchen",
+        "has_admin_override": false,
+        "id": "a2127804-dc71-4c49-976e-19bd5490dcbb",
+        "item_type": "addon",
+        "line_total": "350.00",
+        "material_id": null,
+        "material_name": null,
+        "original_unit_price": "350.00",
+        "quantity": "1.000",
+        "quotation_id": "35f79259-16e8-4184-9122-5b2d222cce3b",
+        "room_id": "e66580e3-cf23-401f-b511-387502de0a82",
+        "room_name": "Open Kitchen",
+        "room_type": "kitchen",
+        "sort_order": 40,
+        "unit": "lot",
+        "unit_price": "350.00"
+      }
+    ],
+    "labour_total": "2200.00",
+    "package_tier_id": "755f780f-7d31-4fa6-af09-c73bb0bb7db3",
+    "package_tier_name": "Essential",
+    "pdf_key": null,
+    "project_id": "1de3de70-56f6-4c48-93c7-b704cc8b6304",
+    "project_name": "Sengkang 4-Room Reno",
+    "reviewed_at": "2026-06-18T11:05:25.153307",
+    "reviewed_by": "5b3b43c2-a2f5-48c6-8686-a598904889a7",
+    "reviewed_by_name": "Platform Administrator",
+    "status": "under_review",
+    "subtotal": "4500.00",
+    "updated_at": "2026-06-18T11:05:25.153318"
+  },
+  "meta": {
+    "request_id": "19b66cab-7083-439d-9ac8-4589206605dd",
+    "timestamp": "2026-06-18T11:05:25.188753+00:00"
+  }
+}
+============================================================
+   [Quotation Status]: under_review
+
+============================================================
+[STEP] 6.9.3 Admin Finalise Quotation
+------------------------------------------------------------
+--> REQUEST: POST http://localhost:5000/api/v1/admin/quotations/35f79259-16e8-4184-9122-5b2d222cce3b/finalise
+
+<-- RESPONSE (Status: 200):
+{
+  "data": {
+    "message": "Quotation finalised successfully. PDF generation has been queued.",
+    "quotation": {
+      "addons_total": "350.00",
+      "admin_notes": null,
+      "created_at": "2026-06-18T11:05:18.078248",
+      "currency": "SGD",
+      "discount_amount": "0.00",
+      "discount_reason": null,
+      "finalised_at": "2026-06-18T11:05:27.265669",
+      "grand_total": "7850.00",
+      "has_pdf": false,
+      "id": "35f79259-16e8-4184-9122-5b2d222cce3b",
+      "installation_total": "800.00",
+      "items": [
+        {
+          "admin_override_price": null,
+          "admin_override_reason": null,
+          "description": "Base Package \u2014 Open Kitchen (Kitchen)",
+          "has_admin_override": false,
+          "id": "d4db5365-3905-4145-a90d-9e692ce5935a",
+          "item_type": "base",
+          "line_total": "4500.00",
+          "material_id": null,
+          "material_name": null,
+          "original_unit_price": "4500.00",
+          "quantity": "1.000",
+          "quotation_id": "35f79259-16e8-4184-9122-5b2d222cce3b",
+          "room_id": "e66580e3-cf23-401f-b511-387502de0a82",
+          "room_name": "Open Kitchen",
+          "room_type": "kitchen",
+          "sort_order": 0,
+          "unit": "lot",
+          "unit_price": "4500.00"
+        },
+        {
+          "admin_override_price": null,
+          "admin_override_reason": null,
+          "description": "Labour \u2014 Open Kitchen",
+          "has_admin_override": false,
+          "id": "9f8ac109-4f19-4a32-9bad-7ba14cf2e6cc",
+          "item_type": "labour",
+          "line_total": "2200.00",
+          "material_id": null,
+          "material_name": null,
+          "original_unit_price": "2200.00",
+          "quantity": "1.000",
+          "quotation_id": "35f79259-16e8-4184-9122-5b2d222cce3b",
+          "room_id": "e66580e3-cf23-401f-b511-387502de0a82",
+          "room_name": "Open Kitchen",
+          "room_type": "kitchen",
+          "sort_order": 20,
+          "unit": "lot",
+          "unit_price": "2200.00"
+        },
+        {
+          "admin_override_price": null,
+          "admin_override_reason": null,
+          "description": "Installation \u2014 Open Kitchen",
+          "has_admin_override": false,
+          "id": "814626a4-03a2-41a6-9a7b-00e0b93e9373",
+          "item_type": "installation",
+          "line_total": "800.00",
+          "material_id": null,
+          "material_name": null,
+          "original_unit_price": "800.00",
+          "quantity": "1.000",
+          "quotation_id": "35f79259-16e8-4184-9122-5b2d222cce3b",
+          "room_id": "e66580e3-cf23-401f-b511-387502de0a82",
+          "room_name": "Open Kitchen",
+          "room_type": "kitchen",
+          "sort_order": 30,
+          "unit": "lot",
+          "unit_price": "800.00"
+        },
+        {
+          "admin_override_price": null,
+          "admin_override_reason": null,
+          "description": "Add-on Services \u2014 Open Kitchen",
+          "has_admin_override": false,
+          "id": "a2127804-dc71-4c49-976e-19bd5490dcbb",
+          "item_type": "addon",
+          "line_total": "350.00",
+          "material_id": null,
+          "material_name": null,
+          "original_unit_price": "350.00",
+          "quantity": "1.000",
+          "quotation_id": "35f79259-16e8-4184-9122-5b2d222cce3b",
+          "room_id": "e66580e3-cf23-401f-b511-387502de0a82",
+          "room_name": "Open Kitchen",
+          "room_type": "kitchen",
+          "sort_order": 40,
+          "unit": "lot",
+          "unit_price": "350.00"
+        }
+      ],
+      "labour_total": "2200.00",
+      "package_tier_id": "755f780f-7d31-4fa6-af09-c73bb0bb7db3",
+      "package_tier_name": "Essential",
+      "pdf_key": null,
+      "project_id": "1de3de70-56f6-4c48-93c7-b704cc8b6304",
+      "project_name": "Sengkang 4-Room Reno",
+      "reviewed_at": "2026-06-18T11:05:25.153307",
+      "reviewed_by": "5b3b43c2-a2f5-48c6-8686-a598904889a7",
+      "reviewed_by_name": "Platform Administrator",
+      "status": "finalised",
+      "subtotal": "4500.00",
+      "updated_at": "2026-06-18T11:05:27.265723"
+    }
+  },
+  "meta": {
+    "request_id": "1cf5ee4c-5e5a-4c00-8ea5-ce83724b6de1",
+    "timestamp": "2026-06-18T11:05:29.415527+00:00"
+  }
+}
+============================================================
+
+============================================================
+[STEP] 6.10 Export PDF
+------------------------------------------------------------
+--> REQUEST: GET http://localhost:5000/api/v1/quotations/35f79259-16e8-4184-9122-5b2d222cce3b/export
+
+<-- RESPONSE (Status: 200):
+{
+  "data": {
+    "expires_in_seconds": 900,
+    "signed_url": "http://localhost:5000/api/v1/dev/storage/files/tekzw9gxXyuoZ8QmfzIGqtL08tzyJeQmc7nkP4UqVCM",
+    "status": "ready"
+  },
+  "meta": {
+    "request_id": "a875cfda-40ff-42c7-b74e-c86b15ee85d3",
+    "timestamp": "2026-06-18T11:05:31.494234+00:00"
+  }
+}
+============================================================
+   [PDF DOWNLOAD URL]: http://localhost:5000/api/v1/dev/storage/files/tekzw9gxXyuoZ8QmfzIGqtL08tzyJeQmc7nkP4UqVCM
+============================================================

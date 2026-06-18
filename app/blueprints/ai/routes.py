@@ -36,7 +36,7 @@ def generate_ai_image(room_id: str):
       429:
         description: Daily limit reached
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     force_regenerate = data.get("force_regenerate", False)
 
     if force_regenerate:

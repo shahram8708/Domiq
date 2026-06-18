@@ -42,7 +42,7 @@ def generate_quotation():
       422:
         description: Project not ready or rooms unconfigured
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     project_id = data.get("project_id", "")
     package_tier_id = data.get("package_tier_id", "")
 

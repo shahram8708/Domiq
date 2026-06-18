@@ -25,7 +25,7 @@ class User(db.Model):
     __tablename__ = "users"
 
     id: str = db.Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
-    email: str = db.Column(String(254), unique=True, nullable=False, index=True)
+    email: str = db.Column(String(254), unique=True, nullable=False)
     password_hash: str = db.Column(String(255), nullable=False)
     full_name: str = db.Column(String(200), nullable=False)
     phone: Optional[str] = db.Column(String(20), nullable=True)

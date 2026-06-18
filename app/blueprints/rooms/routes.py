@@ -46,7 +46,7 @@ def update_room(room_id: str):
       200:
         description: Room updated
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     size_sqm = None
     if data.get("size_sqm") is not None:
         from decimal import Decimal
@@ -104,7 +104,7 @@ def set_styles(room_id: str):
       200:
         description: Styles updated
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     styles = data.get("styles", [])
     room = _room_service.set_style_selections(room_id, g.current_user_id, styles, _is_admin())
     return success_response(room.to_dict(include_styles=True))
@@ -156,7 +156,7 @@ def presign_upload(room_id: str):
       201:
         description: Presigned URL generated
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     result = _upload_service.generate_presigned_url(
         room_id=room_id,
         user_id=g.current_user_id,
@@ -193,7 +193,7 @@ def confirm_upload(room_id: str):
       200:
         description: Upload confirmed
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     upload = _upload_service.confirm_upload(
         upload_id=data.get("upload_id", ""),
         file_key=data.get("file_key", ""),

@@ -33,7 +33,7 @@ def create_project():
       422:
         description: Validation error
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     from datetime import date
     estimated_start_raw = data.get("estimated_start")
     estimated_start = None
@@ -120,7 +120,7 @@ def update_project(project_id: str):
       200:
         description: Project updated
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     from datetime import datetime
     estimated_start = None
     if data.get("estimated_start"):
@@ -169,7 +169,7 @@ def add_room(project_id: str):
       201:
         description: Room created
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     size_sqm = None
     if data.get("size_sqm") is not None:
         from decimal import Decimal

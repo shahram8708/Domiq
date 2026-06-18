@@ -351,8 +351,8 @@ def run_seed(app: Flask) -> None:
 
             if tier_count != 3:
                 logger.warning("Package tier count mismatch", expected=3, actual=tier_count)
-            if cat_count != 22:
-                logger.warning("Category count mismatch", expected=22, actual=cat_count)
+            if cat_count != 24:
+                logger.warning("Category count mismatch", expected=24, actual=cat_count)
             if mat_count < 25:
                 logger.warning("Material count below minimum", minimum=25, actual=mat_count)
             if rule_count < 60:

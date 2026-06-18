@@ -44,7 +44,7 @@ def register():
       422:
         description: Validation error
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     email = data.get("email", "")
     password = data.get("password", "")
     full_name = data.get("full_name", "")
@@ -89,7 +89,7 @@ def login():
       401:
         description: Invalid credentials
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     email = data.get("email", "")
     password = data.get("password", "")
     device_info = request.headers.get("User-Agent", "")
@@ -223,7 +223,7 @@ def verify_email():
       422:
         description: Invalid or expired token
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     token = data.get("token", "")
     user_id = data.get("user_id", "")
     _auth_service.verify_email(token, user_id)
@@ -250,7 +250,7 @@ def forgot_password():
       200:
         description: Always returns 200 to prevent email enumeration
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     email = data.get("email", "")
     _auth_service.initiate_password_reset(email)
     return success_response(
@@ -286,7 +286,7 @@ def reset_password():
       422:
         description: Token expired or passwords do not match
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     user_id = data.get("user_id", "")
     token = data.get("token", "")
     new_password = data.get("new_password", "")
@@ -322,7 +322,7 @@ def resend_verification():
       200:
         description: Always returns 200
     """
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     email = data.get("email", "")
     _auth_service.resend_verification_email(email)
     return success_response(
